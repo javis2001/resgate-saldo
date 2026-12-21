@@ -5,40 +5,211 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obrigado | G-Captcha [FB]</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#eff6f3;color:#153631;font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:24px 14px}
-main{width:min(100%,560px);background:white;border:1px solid #dae6e1;border-radius:24px;padding:clamp(20px,5vw,40px);box-shadow:0 14px 48px #1536310c}
-header,section{display:flex;align-items:center;gap:14px}
-header{font-weight:750;letter-spacing:-.4px}
-header span{color:#526963;font-weight:500}
-svg{flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-header svg{background:#08614d;color:white;padding:7px;border-radius:11px}
-h1{font-size:clamp(34px,7vw,44px);letter-spacing:-1.6px;line-height:1.1;margin:28px 0 12px}
-p{margin:0;color:#415951}
-section{background:#e5f6ee;padding:20px;border-radius:16px;color:#075642;margin:22px 0 12px}
-h2{font-size:15px;margin:0;font-weight:600}
-strong{display:block;font-size:clamp(24px,5vw,32px);letter-spacing:-1px;line-height:1.3}
-aside{margin:24px 0 18px;padding:16px;background:#fff6e4;border-radius:12px;color:#6b4310;font-size:15px}
-details{border-top:1px solid #dce6e1;padding-top:16px}
-summary{font-weight:650;cursor:pointer;color:#075642}
-details p{padding-top:12px}
-@media(max-width:360px){section{padding:14px;gap:10px}}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eff6f3;
+    color: #153631;
+    font: 16px/1.55 system-ui, -apple-system, sans-serif;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 24px 14px;
+  }
+  main {
+    width: min(100%, 560px);
+    background: #ffffff;
+    border: 1px solid #dae6e1;
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 40px);
+    box-shadow: 0 14px 48px rgba(21, 54, 49, 0.05);
+  }
+  /* Cabeçalho com a Logo */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  header img.logo {
+    max-height: 44px; /* Ajuste a altura da logo aqui se precisar */
+    width: auto;
+    display: block;
+  }
+  .badge-fb {
+    font-size: 13px;
+    font-weight: 600;
+    color: #526963;
+    border: 1px solid #cfdcd7;
+    border-radius: 6px;
+    padding: 2px 7px;
+    letter-spacing: 0.3px;
+  }
+  /* Título Obrigado + Ícone Check */
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 7vw, 42px);
+    letter-spacing: -1.4px;
+    line-height: 1.1;
+    margin: 0;
+    color: #153631;
+  }
+  .check-badge {
+    width: 28px;
+    height: 28px;
+    background: #109e6b;
+    color: #ffffff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  p {
+    margin: 0;
+    color: #415951;
+  }
+  /* Box de Prazo */
+  section {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #e5f6ee;
+    padding: 20px;
+    border-radius: 16px;
+    color: #075642;
+    margin: 22px 0 14px;
+  }
+  section svg {
+    flex: none;
+    margin-top: 2px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+  strong {
+    display: block;
+    font-size: clamp(24px, 5vw, 32px);
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+  /* Aviso de Segurança */
+  aside {
+    margin: 24px 0 18px;
+    padding: 16px;
+    background: #fff6e4;
+    border: 1px solid #f7e4bc;
+    border-radius: 12px;
+    color: #6b4310;
+    font-size: 15px;
+  }
+  /* Acordeão de Dúvidas */
+  details {
+    border-top: 1px solid #dce6e1;
+    padding-top: 16px;
+  }
+  summary {
+    font-weight: 650;
+    cursor:pointer;
+    color: #153631;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "▼";
+    font-size: 11px;
+    color: #526963;
+    transition: transform 0.2s;
+  }
+  details[open] summary::after {
+    transform: rotate(180deg);
+  }
+  details p {
+    padding-top: 12px;
+    font-size: 15px;
+  }
+  /* Rodapé */
+  footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #edf2ef;
+    text-align: center;
+    font-size: 13px;
+    color: #6c807a;
+  }
+  @media (max-width: 360px) {
+    section { padding: 14px; gap: 10px; }
+  }
 </style>
 </head>
 <body>
-<main>
-<header><svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v4m11-5h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="3"/></svg><div>G-Captcha <span>[FB]</span></div></header>
-<h1>Obrigado!</h1>
-<p>Guarde seu comprovante. Esta página é informativa e não confirma o pagamento, a aprovação do repasse ou o depósito em conta.</p>
-<section aria-labelledby="prazo">
-<svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg>
-<div><h2 id="prazo">Prazo estimado para crédito em conta</h2><strong>7 a 15 dias</strong>após a confirmação do pagamento</div>
-</section>
-<p>Essa estimativa só se aplica se o repasse estiver aprovado e o prazo constar nas condições da sua contratação.</p>
-<aside><b>Não pague taxas para liberar saldo.</b> Se você já fez um pagamento para liberar um saque, entre em contato com seu banco imediatamente pelo aplicativo oficial.</aside>
-<details><summary>Como verificar o recebimento?</summary>
-<p>Confira o extrato da conta indicada para o depósito. Se tiver dúvidas, procure o atendimento da plataforma pelo canal indicado no comprovante da compra. Nunca compartilhe senhas ou códigos de acesso.</p>
-</details>
-</main>
+  <main>
+    <!-- CABEÇALHO COM SUA LOGO -->
+    <header>
+      <!-- Certifique-se de que o arquivo logoG.png esteja na mesma pasta que este index.html -->
+      <img src="logoG.png" alt="G Captcha" class="logo">
+      <span class="badge-fb">FB</span>
+    </header>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <div class="title-row">
+      <h1>Obrigado!</h1>
+      <span class="check-badge" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </span>
+    </div>
+
+    <p>Guarde seu comprovante. Esta página é informativa e não confirma o pagamento, a aprovação do repasse ou o depósito em conta.</p>
+
+    <!-- BLOCO DE PRAZO -->
+    <section aria-labelledby="prazo">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="3"/>
+        <path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/>
+      </svg>
+      <div>
+        <h2 id="prazo">Prazo estimado para crédito em conta</h2>
+        <strong>7 a 15 dias</strong>
+        <span>após a confirmação do pagamento</span>
+      </div>
+    </section>
+
+    <p>Essa estimativa só se aplica se o repasse estiver aprovado e o prazo constar nas condições da sua contratação.</p>
+
+    <!-- ALERTA DE SEGURANÇA -->
+    <aside>
+      <b>Não pague taxas para liberar saldo.</b> Se você já fez um pagamento para liberar um saque, entre em contato com seu banco imediatamente pelo aplicativo oficial.
+    </aside>
+
+    <!-- PERGUNTA EXPANSÍVEL -->
+    <details open>
+      <summary>Como verificar o recebimento?</summary>
+      <p>Confira o extrato da conta indicada para o depósito. Se tiver dúvidas, procure o atendimento da plataforma pelo canal indicado no comprovante da compra. Nunca compartilhe senhas ou códigos de acesso.</p>
+    </details>
+
+    <!-- RODAPÉ -->
+    <footer>
+      G-Captcha © Todos os direitos reservados.
+    </footer>
+  </main>
 </body>
 </html>
